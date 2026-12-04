@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alghythahmd1-ui.github.io/ghcodex-vip/sitemap.xml
