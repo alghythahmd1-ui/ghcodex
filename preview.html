@@ -18,6 +18,10 @@
 <meta name="twitter:title" content="GH VIP X | GHCODEX">
 <meta name="twitter:description" content="بوتات ومواقع وتطبيقات بمستوى VIP. اطلب خدمتك على واتساب.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"GH VIP X (GHCODEX)","alternateName":["GHCODEX","GH VIP","GHAITH"],"url":"https://alghythahmd1-ui.github.io/ghcodex/","description":"بوتات تيليجرام وواتساب، مواقع ومنصات ويب، تطبيقات، بيع ملفات وكورسات.","areaServed":"EG","availableLanguage":["ar","en"],"telephone":"+201130821243"}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GH VIP X">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -184,6 +188,17 @@ footer img{width:120px;margin:0 auto 10px;opacity:.9}
 .rv.in{opacity:1;transform:none}
 @media (max-width:560px){.nlinks a:nth-child(n+4){display:none}.card p{min-height:0}.sheet{max-height:92vh}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* polish overrides */
+.brand{white-space:nowrap;gap:7px}
+.brand span{font-size:14px;letter-spacing:.04em}
+.brand img{width:26px;height:26px}
+.ncta{padding:8px 12px;font-size:12px}
+.nlinks a{padding:7px 9px;font-size:12.5px}
+section{scroll-margin-top:64px}
+#aiBtn{padding:10px 14px;font-size:12px;bottom:14px;left:12px}
+#top{width:40px;height:40px;bottom:14px;right:12px}
+@media (max-width:560px){.nlinks a:nth-child(n+3){display:none}.ncta{font-size:11.5px;padding:7px 10px}}
 </style>
 </head>
 <body class="lock">
@@ -256,6 +271,15 @@ button{margin-top:14px;padding:10px 18px;border-radius:10px;border:0;background:
   </div>
 </section>
 
+
+<section id="app">
+  <div class="sec-h"><div><h2>ثبّت المنصة كتطبيق</h2><p>GH VIP X بيشتغل كتطبيق على موبايلك من غير متجر ومن غير تحميل ملفات كبيرة.</p></div></div>
+  <div class="card" style="padding:20px">
+    <p style="min-height:0">على أندرويد: افتح القائمة في كروم واختار <b class="gold">إضافة إلى الشاشة الرئيسية</b>. على آيفون: زر المشاركة ثم <b class="gold">إضافة إلى الشاشة الرئيسية</b>. بعدها بيفتح زي التطبيق بالظبط.</p>
+    <div class="acts" style="margin-top:14px"><button class="mini o" id="installBtn" type="button">ثبّت دلوقتي</button><button class="mini d" id="dlGuide" type="button">حمّل دليل التثبيت</button></div>
+    <p style="margin-top:12px;font-size:11.5px;color:var(--mut)">ملف APK حقيقي محتاج بناء أندرويد على جهاز أو سيرفر، وصفحة ثابتة زي دي مش بتقدر تعمله - عشان كده بنسلّم نسخة PWA بتتثبت على الشاشة الرئيسية وبتشتغل أوفلاين.</p>
+  </div>
+</section>
 <section id="contact">
   <div class="sec-h"><div><h2>اطلب خدمتك</h2><p>اكتب اسمك وتفاصيل طلبك، واختار الخدمات - والرسالة بتتجهّز لوحدها.</p></div></div>
   <div class="form">
@@ -332,7 +356,7 @@ $('acc').innerHTML=acc.filter(function(a){return a.on}).map(function(a){return '
 $('chips').innerHTML=services.map(function(s){return '<button type="button" class="chip" data-id="'+s.id+'" aria-pressed="false">'+s.n+'</button>'}).join('');
 function msg(){var nm=$('nm').value.trim(),dt=$('dt').value.trim();var picked=services.filter(function(s){return sel.indexOf(s.id)>-1}).map(function(s){return s.m});
 var L=['السلام عليكم أستاذ أحمد،'];L.push(nm?'معاك '+nm+'.':'تشرفت بزيارة صفحتك.');
-if(picked.length===1)L.push('أنا مهتم بـ'+picked[0]+'.');else if(picked.length>1)L.push('أنا مهتم بالخدمات دي: '+picked.join(' + ')+'.');else L.push('أحب أستفسر عن خدماتك.');
+if(picked.length===1)L.push('أنا مهتم بخدمة: '+picked[0]+'.');else if(picked.length>1)L.push('أنا مهتم بالخدمات دي: '+picked.join(' + ')+'.');else L.push('أحب أستفسر عن خدماتك.');
 if(dt)L.push('تفاصيل طلبي: '+dt);L.push('يسعدني نتكلم ونتفق على التفاصيل في أقرب وقت. شكراً لوقتك.');return L.join('\n')}
 function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
 function render(){var t=msg(),u=wa(t);$('pv').textContent=t;
@@ -349,7 +373,7 @@ document.addEventListener('click',function(e){
 });
 function openOrder(s){curSvc=s;$('oSvc').textContent='الخدمة: '+s.n;$('oTitle').textContent='اطلب: '+s.n;updateOrder();openM('orderModal');setTimeout(function(){$('oName').focus()},250)}
 function orderMsg(){var s=curSvc?curSvc.m:'خدمة',nm=$('oName').value.trim(),dt=$('oDet').value.trim();
-var L=['السلام عليكم أستاذ أحمد،'];L.push(nm?'معاك '+nm+'.':'تشرفت بزيارة صفحتك.');L.push('أنا مهتم بـ'+s+'.');if(dt)L.push('تفاصيل طلبي: '+dt);else L.push('ممكن تفاصيل أكتر عن الخدمة دي؟');L.push('شكراً لوقتك.');return L.join('\n')}
+var L=['السلام عليكم أستاذ أحمد،'];L.push(nm?'معاك '+nm+'.':'تشرفت بزيارة صفحتك.');L.push('أنا مهتم بخدمة: '+s+'.');if(dt)L.push('تفاصيل طلبي: '+dt);else L.push('ممكن تفاصيل أكتر عن الخدمة دي؟');L.push('شكراً لوقتك.');return L.join('\n')}
 function updateOrder(){$('oPv').textContent=orderMsg()}
 $('oName').addEventListener('input',updateOrder);$('oDet').addEventListener('input',updateOrder);
 $('oSend').addEventListener('click',function(){var u=wa(orderMsg());var w=window.open(u,'_blank');if(!w){location.href=u;toast('لو واتساب مفتحش، اضغط على اللينك اللي ظهر')}else{toast('تم فتح واتساب بالرسالة ✓');closeM('orderModal')}});
@@ -380,6 +404,12 @@ $('pgRun').addEventListener('click',function(){pgLog.textContent='';pgOut.srcdoc
 $('pgDl').addEventListener('click',function(){var blob=new Blob([buildDoc().replace('<script>window.onerror','<script>/*off*/;window.onerror')],{type:'text/html'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-project.html';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},3000);toast('تم تحميل مشروعك ✓')});
 $('pgReset').addEventListener('click',function(){pgHtml.value='';pgCss.value='';pgJs.value='';pgOut.srcdoc='';pgLog.textContent='';toast('تم المسح')});
 $('pgAi').addEventListener('click',function(){openAi();askAi('ده كودي في ملعب الكود:\nHTML:\n'+pgHtml.value+'\nCSS:\n'+pgCss.value+'\nJS:\n'+pgJs.value+'\nراجعه، قولي فيه إيه غلط، وصلّحه لو محتاج، واشرح باختصار بالعربي.')});
+/* pwa */
+var deferred=null;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;var b=document.getElementById('installBtn');b.textContent='ثبّت دلوقتي ✓';b.style.display=''});
+document.getElementById('installBtn').addEventListener('click',function(){if(deferred){deferred.prompt();deferred=null;toast('اتفضل ثبّت التطبيق')}else{toast('من قائمة المتصفح اختار: إضافة إلى الشاشة الرئيسية')}});
+document.getElementById('dlGuide').addEventListener('click',function(){var txt='تثبيت GH VIP X كتطبيق\n\nأندرويد (كروم):\n1) افتح الموقع.\n2) اضغط على النقط الثلاثة فوق.\n3) اختار "إضافة إلى الشاشة الرئيسية" أو "تثبيت التطبيق".\n4) اضغط تثبيت.\n\nآيفون (سفاري):\n1) افتح الموقع.\n2) اضغط زر المشاركة.\n3) اختار "إضافة إلى الشاشة الرئيسية".\n\nالرابط: '+location.href;var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.download='install-gh-vip-x.txt';a.click();toast('تم تحميل الدليل ✓')});
+if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
 /* ai */
 var aiLog=$('aiLog'),aiIn=$('aiIn'),busy=false;
 var SYS='انت "مساعد GH" على موقع GH VIP X (GHCODEX) بتاع أحمد غيث من مصر. بتتكلم مصري بسيط وودود ومختصر.\n'+
