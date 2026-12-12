@@ -206,6 +206,28 @@ section{scroll-margin-top:64px}
 .nlinks{min-width:0;overflow:hidden;flex-wrap:nowrap}
 #aiBtn{font-size:11.5px;padding:9px 12px;gap:6px;opacity:.95}
 @media (max-width:400px){.brand span{font-size:13px}.nlinks a{font-size:12px;padding:6px 7px}}
+
+/* install promo */
+.promo{border:1px solid rgba(217,185,105,.35);border-radius:20px;padding:18px;margin-top:26px;background:linear-gradient(135deg,rgba(217,185,105,.12),rgba(109,18,32,.18) 55%,rgba(255,255,255,.02));box-shadow:0 24px 60px -34px rgba(217,185,105,.8)}
+.promo-in{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.promo-in .btn{flex-shrink:0}
+.promo-steps{display:grid;gap:8px;margin-top:14px}
+.promo-steps div{display:flex;gap:8px;font-size:12.5px;color:var(--mut);border-top:1px solid rgba(255,255,255,.07);padding-top:8px}
+.promo-steps b{flex-shrink:0;font-size:12px}
+.promo-note{font-size:11px;color:var(--mut);margin-top:10px;opacity:.85}
+/* order sections */
+.ord{padding:44px 0 4px}
+.ord-card{border:1px solid rgba(217,185,105,.28);border-radius:22px;padding:20px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.22));position:relative;overflow:hidden}
+.ord-card::before{content:"";position:absolute;inset:-40% 40% 60% -20%;background:radial-gradient(circle,rgba(217,185,105,.16),transparent 65%);pointer-events:none}
+.ord-top{display:flex;gap:12px;align-items:flex-start}
+.ord-ico{display:grid;place-items:center;width:46px;height:46px;flex-shrink:0;border-radius:14px;font-size:21px;color:#2a1206;background:linear-gradient(135deg,#f3e0a8,#c9a350 60%,#8a6a22);box-shadow:0 12px 26px -12px rgba(217,185,105,.9)}
+.ord-top h2{font-size:clamp(18px,4.6vw,23px);font-weight:900}
+.ord-top p{font-size:12.5px;color:var(--mut);margin-top:3px}
+.ord-list{margin:14px 0 0;padding-inline-start:18px;font-size:12.5px;color:var(--ink)}
+.ord-list li{margin-bottom:5px}
+.ord-form{display:grid;gap:10px;margin-top:16px}
+#bldPrev{width:100%;height:240px;border:1px solid var(--line);border-radius:14px;background:#fff}
+#builder .form .btn{flex:1 1 auto}
 </style>
 </head>
 <body class="lock">
@@ -241,6 +263,18 @@ section{scroll-margin-top:64px}
   <div class="stats"><div class="stat"><b id="nS">9</b><span>خدمة</span></div><div class="stat"><b id="nB">5</b><span>بوت شغّال</span></div><div class="stat"><b>24/7</b><span>رد على واتساب</span></div></div>
 </section>
 
+<section id="install" class="promo">
+  <div class="promo-in">
+    <div><span class="tagp">تطبيق</span><h2 style="font-size:clamp(19px,4.6vw,25px);margin-top:8px">ثبّت المنصة كتطبيق</h2><p style="color:var(--mut);font-size:13px;margin-top:6px">أيقونة على شاشتك الرئيسية، تفتح على طول وتشتغل من غير ما تدوّر على اللينك.</p></div>
+    <button class="btn gold" id="installBtn" type="button">ثبّت دلوقتي</button>
+  </div>
+  <div class="promo-steps">
+    <div><b class="gold">أندرويد</b><span>كروم ← القائمة ⋮ ← "إضافة إلى الشاشة الرئيسية" أو "تثبيت التطبيق".</span></div>
+    <div><b class="gold">آيفون</b><span>سفاري ← زر المشاركة ← "إضافة إلى الشاشة الرئيسية".</span></div>
+  </div>
+  <div class="promo-note">لو الزرار مش شغال عندك، اتبع الخطوات المكتوبة فوق - نفس النتيجة.</div>
+</section>
+
 <section id="services">
   <div class="sec-h"><div><h2>الخدمات</h2><p>كل خدمة ليها تفاصيلها وزر طلب يفتح واتساب برسالة جاهزة باسمها.</p></div><span class="count" id="svcCount">9 خدمات</span></div>
   <div class="grid" id="svc"></div>
@@ -250,6 +284,33 @@ section{scroll-margin-top:64px}
   <div class="sec-h"><div><h2>بوتات شغّالة</h2><p>بوتاتي على تيليجرام وواتساب - اضغط وافتحها وجرّبها.</p></div><span class="count" id="botCount"></span></div>
   <div class="grid" id="botl"></div>
 </section>
+
+<section id="order-bot" class="ord">
+  <div class="ord-card">
+    <div class="ord-top"><span class="ord-ico">✦</span><div><h2>اطلب صنع بوت خاص بك</h2><p>بوت على تيليجرام أو واتساب مظبوط على فكرتك بالظبط.</p></div></div>
+    <ul class="ord-list"><li>أوامر وأزرار وقوائم على مزاجك</li><li>نقاط ومستخدمين ولوحة تحكم للمشرف</li><li>تشغيل 24/7 ومتابعة بعد التسليم</li></ul>
+    <div class="ord-form">
+      <div><label for="obName">اسمك</label><input id="obName" class="ordName" type="text" placeholder="اسمك"></div>
+      <div><label for="obDet">فكرة البوت</label><textarea id="obDet" class="ordDet" placeholder="اكتب فكرة البوت: بيشتغل في إيه؟ وأوامره إيه؟"></textarea></div>
+      <div class="pv ordPv"></div>
+      <button class="btn gold ordSend" type="button" data-svc="بوت مخصص (تيليجرام أو واتساب)" data-title="طلب صنع بوت خاص">ابعت الطلب على واتساب</button>
+    </div>
+  </div>
+</section>
+
+<section id="order-plat" class="ord">
+  <div class="ord-card">
+    <div class="ord-top"><span class="ord-ico">❖</span><div><h2>اطلب صنع منصة</h2><p>منصة كاملة بحسابات ولوحة إدارة، زي منصة GHAITH.</p></div></div>
+    <ul class="ord-list"><li>تسجيل ودخول وأدوار مستخدمين</li><li>لوحة إدارة ودفع بالنقاط أو التحويل</li><li>تصميم فخم وسريع على الموبايل</li></ul>
+    <div class="ord-form">
+      <div><label for="opName">اسمك</label><input id="opName" class="ordName" type="text" placeholder="اسمك"></div>
+      <div><label for="opDet">فكرة المنصة</label><textarea id="opDet" class="ordDet" placeholder="المنصة بتقدم إيه؟ ومين المستخدمين؟"></textarea></div>
+      <div class="pv ordPv"></div>
+      <button class="btn gold ordSend" type="button" data-svc="منصة متكاملة" data-title="طلب صنع منصة">ابعت الطلب على واتساب</button>
+    </div>
+  </div>
+</section>
+
 
 <section id="accounts">
   <div class="sec-h"><div><h2>تابعني</h2><p>القنوات والحسابات الرسمية.</p></div></div>
@@ -279,14 +340,35 @@ button{margin-top:14px;padding:10px 18px;border-radius:10px;border:0;background:
 </section>
 
 
-<section id="app">
-  <div class="sec-h"><div><h2>ثبّت المنصة كتطبيق</h2><p>GH VIP X بيشتغل كتطبيق على موبايلك من غير متجر ومن غير تحميل ملفات كبيرة.</p></div></div>
-  <div class="card" style="padding:20px">
-    <p style="min-height:0">على أندرويد: افتح القائمة في كروم واختار <b class="gold">إضافة إلى الشاشة الرئيسية</b>. على آيفون: زر المشاركة ثم <b class="gold">إضافة إلى الشاشة الرئيسية</b>. بعدها بيفتح زي التطبيق بالظبط.</p>
-    <div class="acts" style="margin-top:14px"><button class="mini o" id="installBtn" type="button">ثبّت دلوقتي</button><button class="mini d" id="dlGuide" type="button">حمّل دليل التثبيت</button></div>
-    <p style="margin-top:12px;font-size:11.5px;color:var(--mut)">ملف APK حقيقي محتاج بناء أندرويد على جهاز أو سيرفر، وصفحة ثابتة زي دي مش بتقدر تعمله - عشان كده بنسلّم نسخة PWA بتتثبت على الشاشة الرئيسية وبتشتغل أوفلاين.</p>
+<section id="builder">
+  <div class="sec-h"><div><h2>ابنِ اللي انت عايزه بالكود</h2><p>اوصف أي حاجة: تطبيق، صفحة، لعبة صغيرة، أداة - المساعد يكتب الكود، تشوفه شغّال، تعدّل عليه، وتنزّله.</p></div></div>
+  <div class="form">
+    <div><label for="bldDesc">اوصف اللي عايزه</label><textarea id="bldDesc" placeholder="مثال: تطبيق مهام بسيط بالعربي، أضيف مهمة وأشطب عليها، ويحفظها في المتصفح. أو: صفحة شخصية بصورتي ولينكاتي."></textarea></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn gold" id="bldGo" type="button">✦ ولّد الكود</button>
+      <button class="btn ghost" id="bldDl" type="button" style="display:none">حمّل الملف</button>
+      <button class="btn ghost" id="bldInst" type="button">ثبّت المنصة كتطبيق</button>
+    </div>
+    <div id="bldMsg" class="pv" style="display:none"></div>
+    <div id="bldModWrap" style="display:none">
+      <label for="bldMod">عايز تعدّل حاجة؟</label>
+      <textarea id="bldMod" placeholder="مثال: غيّر الألوان لذهبي، وزوّد زرار حفظ."></textarea>
+      <button class="btn ghost" id="bldModGo" type="button" style="margin-top:8px">✎ عدّل الكود</button>
+    </div>
+    <iframe id="bldPrev" title="معاينة التطبيق" sandbox="allow-scripts allow-forms allow-modals" style="display:none"></iframe>
+    <div id="bldSteps" style="display:none">
+      <h3 style="font-size:15px;margin:14px 0 6px">إزاي تستخدم الملف أو تحوّله لتطبيق</h3>
+      <ol class="ord-list">
+        <li>نزّل الملف من زر "حمّل الملف".</li>
+        <li>افتحه من الموبايل - بيشتغل في المتصفح على طول.</li>
+        <li>عايزه أيقونة على الشاشة الرئيسية؟ ارفعه على استضافة مجانية زي Netlify Drop وبعدها من كروم اختار "إضافة إلى الشاشة الرئيسية".</li>
+        <li>عايز ملف APK حقيقي؟ بعد ما يبقى للملف لينك، افتح pwabuilder.com (مجاني) والصق اللينك وهيديك APK تثبته.</li>
+      </ol>
+      <p style="font-size:11.5px;color:var(--mut);margin-top:8px">الموقع نفسه مش بيبني APK، هو بيكتبلك الملف والخطوات بس.</p>
+    </div>
   </div>
 </section>
+
 <section id="contact">
   <div class="sec-h"><div><h2>اطلب خدمتك</h2><p>اكتب اسمك وتفاصيل طلبك، واختار الخدمات - والرسالة بتتجهّز لوحدها.</p></div></div>
   <div class="form">
@@ -340,14 +422,18 @@ var services=[
 var bots=[
  {n:'GHAITH',t:'تيليجرام',h:'https://t.me/ghayt_2008bot',u:'@ghayt_2008bot',d:'أول بوت عملته: متجر منتجات رقمية بنقاط، اشتراك إجباري في القنوات، دعوات، دردشة ذكاء اصطناعي، وبناء مواقع بالذكاء الاصطناعي، وطلب بوتات وخدمات.',c:['/start','/follow'],on:1},
  {n:'GHAI HACKER X',t:'تيليجرام',u:'الرابط قريباً',d:'صندوق أدوات تعليمي للأمن السيبراني: فحص الروابط والرسائل المشبوهة، توليد كلمات مرور وقياس قوتها، اختبارات ودروس وشرح أوامر بالذكاء الاصطناعي.',c:['/quiz','/top','/learn','/explain','/check','/me','/pay'],on:0,why:'لسه مفيش رابط عام'},
- {n:'بوت الواجبات',t:'تيليجرام',h:'https://t.me/duty159bot',u:'@duty159bot',d:'للثانوية والبكالوريا: ابعت صورة السؤال أو اكتبه وياخد حل خطوة بخطوة، وشرح دروس وملخصات لكل المواد. فيه حد يومي للأسئلة، راجع الإجابة دايماً.',c:['/start','/points'],on:1},
+ {n:'بوت الواجبات',t:'تيليجرام',h:'https://t.me/duty159bot',u:'@duty159bot',d:'للثانوية والبكالوريا: ابعت صورة السؤال أو اكتبه وياخد حل خطوة بخطوة، وشرح دروس وملخصات لكل المواد.',c:['/start','/points'],on:0,why:'أحمد قال إنه مش شغال'},
  {n:'بوت المتجر',t:'تيليجرام',h:'https://t.me/down808bot',u:'@down808bot',d:'متجر رقمي: تطبيقات وملفات وفيديوهات وأكواد. تدفع بالتحويل أو بالنقاط، والمنتج بيوصلك أوتوماتيك بعد الموافقة. فيه كوبونات وهدايا ودعوات.',c:['/start'],on:1},
  {n:'بوت المواقع',t:'تيليجرام',u:'الرابط قريباً',d:'ابعت index.html أو ملف zip وخد رابط لموقعك. لحد ٣ مواقع للمستخدم، مع حماية من الروابط المخالفة وزر للإبلاغ.',c:['/start'],on:0,why:'لسه مفيش رابط عام'},
  {n:'بوت الاستضافة',t:'تيليجرام',h:'https://t.me/Data3008bot',u:'@Data3008bot',d:'استضافة ملفات ومواقع ثابتة. تشغيل البوتات الكاملة بيتم بالتنسيق معايا.',c:['/start'],on:1},
+ {n:'كِيريو بوت - Qureo',t:'تيليجرام',h:'https://t.me/kiro358bot',u:'@kiro358bot',d:'بوت كيريو لمنصة Qureo على تيليجرام.',c:[],on:1},
+ {n:'STORE BOT - المتجر الجديد',t:'تيليجرام',h:'https://t.me/store558bot',u:'@store558bot',d:'بوت المتجر الجديد على تيليجرام.',c:[],on:1},
+ {n:'بوت إدارة القنوات',t:'تيليجرام',h:'https://t.me/gn_5360bbot',u:'@gn_5360bbot',d:'بوت لإدارة القنوات والجروبات.',c:[],on:1},
  {n:'GHAITH WHATSAPP VIP',t:'واتساب',h:'https://wa.me/201030921062',u:'+20 103 092 1062',d:'بوت واتساب: قائمة أوامر، تحميل أغاني، وإدارة جروبات (كتم وطرد وحماية) لما يكون مشرف.',c:['.اوامر','.صوت','كتم','طرد'],on:1}];
 var acc=[
- {n:'قناة GHCODEX على تيليجرام',s:'أخبار وتحديثات الشغل',h:'https://t.me/ghjjertusbxhvxksl',on:1},
+ {n:'قناة GH VIP X على تيليجرام',s:'أخبار وتحديثات الشغل',h:'https://t.me/ghjjertusbxhvxksl',on:1},
  {n:'قناة واتساب',s:'تابع الجديد على واتساب',h:'https://whatsapp.com/channel/0029Vb979x7KrWR4WYjstQ2C',on:1},
+ {n:'قناة إثباتات بوت المتجر',s:'إثباتات التسليم على @StoreBotProof',h:'https://t.me/StoreBotProof',on:1},
  {n:'تيك توك',s:'@gah_42',h:'https://www.tiktok.com/@gah_42',on:1},
  {n:'منصة GHAITH (نسخة تجريبية)',s:'ghaith-demo.onrender.com - متوقفة حالياً',h:'https://ghaith-demo.onrender.com/app/',on:0,why:'السيرفر راجع 503 وقت المراجعة'}];
 var sel=[];
@@ -435,5 +521,44 @@ function askAi(text){if(busy)return;busy=true;addMsg(text,'u');var t=addMsg('ب�
  .catch(function(){t.remove();aiFail()})
  .then(function(){busy=false})}
 $('aiForm').addEventListener('submit',function(e){e.preventDefault();var v=aiIn.value.trim();if(!v)return;aiIn.value='';askAi(v)});
+
+/* order sections */
+document.querySelectorAll('.ord').forEach(function(sec){
+ var nm=sec.querySelector('.ordName'),dt=sec.querySelector('.ordDet'),pv=sec.querySelector('.ordPv'),btn=sec.querySelector('.ordSend');
+ function build(){var s=btn.dataset.svc,L=['السلام عليكم أستاذ أحمد،'];L.push(nm.value.trim()?'معاك '+nm.value.trim()+'.':'تشرفت بزيارة صفحتك.');L.push('أنا مهتم بخدمة: '+s+'.');L.push(dt.value.trim()?'تفاصيل طلبي: '+dt.value.trim():'ممكن نتكلم في التفاصيل؟');L.push('شكراً لوقتك.');return L.join('\n')}
+ function upd(){pv.textContent=build()}
+ nm.addEventListener('input',upd);dt.addEventListener('input',upd);upd();
+ btn.addEventListener('click',function(){var u=wa(build()),w=window.open(u,'_blank');if(!w){location.href=u;toast('لو واتساب مفتحش، جرّب تاني')}else{toast('تم فتح واتساب بالرسالة ✓')}});
+});
+/* app builder */
+$('bldModGo').addEventListener('click',function(){
+ if(bldBusy||!lastApp)return;var d=$('bldMod').value.trim();if(!d){toast('اكتب التعديل المطلوب');return}
+ bldBusy=true;bldSay('بعدّل الكود...');
+ var SYS2='انت مبرمج ويب. مهمتك تعدّل كود ويب كامل في ملف HTML واحد حسب طلب المستخدم. رد بكود HTML كامل بس بين ```html و ``` ومفيش أي كلام تاني. HTML+CSS+JS في نفس الملف، بدون مكتبات خارجية، الواجهة عربي RTL.';
+ var umsg='ده الكود الحالي:\n```html\n'+lastApp+'\n```\nعدّله كده: '+d;
+ fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',temperature:.4,messages:[{role:'system',content:SYS2},{role:'user',content:umsg}]})})
+ .then(function(r){if(!r.ok)throw new Error('x');return r.json()})
+ .then(function(o){var c=o&&o.choices&&o.choices[0]&&o.choices[0].message&&o.choices[0].message.content;if(!c)throw new Error('e');var m=String(c).match(/```(?:html)?\s*([\s\S]*?)```/i);var code=m?m[1]:c;var s=code.indexOf('<!doctype');var s2=code.indexOf('<html');if(s<0&&s2<0)throw new Error('n');if(s<0)s=s2;var e=code.toLowerCase().lastIndexOf('</html>');code=e>0?code.slice(s,e+7):code.slice(s);lastApp=code.trim();$('bldPrev').srcdoc=lastApp;$('bldMod').value='';bldSay('تم التعديل ✓ جرّب الكود تحت.');toast('تم التعديل ✓')})
+ .catch(function(){bldSay('مقدرتش أعدّل دلوقتي (الخدمة المجانية مشغولة). جرّب تاني بعد دقيقة.')})
+ .then(function(){bldBusy=false});
+});
+var lastApp='',bldBusy=false;
+function bldSay(t){var m=$('bldMsg');m.style.display='';m.textContent=t}
+$('bldInst').addEventListener('click',function(){document.getElementById('install').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){document.getElementById('installBtn').click()},600)});
+$('bldDl').addEventListener('click',function(){if(!lastApp)return;var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lastApp],{type:'text/html;charset=utf-8'}));a.download='my-app.html';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},3000);toast('تم تحميل التطبيق ✓')});
+$('bldGo').addEventListener('click',function(){
+ if(bldBusy)return;var d=$('bldDesc').value.trim(),isEdit=false;
+ if(!d){toast('اكتب وصف التطبيق الأول');return}
+ bldBusy=true;bldSay('بكتب تطبيقك... استنى شوية');$('bldDl').style.display='none';$('bldPrev').style.display='none';$('bldSteps').style.display='none';
+ var SYS2='انت مبرمج ويب. مهمتك تكتب كود ويب كامل في ملف HTML واحد حسب طلب المستخدم - أي حاجة: تطبيق، صفحة، لعبة، أداة، مكوّن. لو المستخدم طلب تعديل، طبّقه على الكود اللي هو باعته ورجّع الملف كامل بعد التعديل. القواعد: رد بكود HTML كامل بس بين ```html و ``` ومفيش أي كلام تاني. HTML+CSS+JS في نفس الملف، بدون أي مكتبات خارجية، بدون صور خارجية، الواجهة عربي RTL، تصميم نضيف وألوان داكنة، ويشتغل من غير إنترنت.';
+ var umsg=isEdit?('ده الكود الحالي:\n```html\n'+lastApp+'\n```\nعدّله كده: '+d):d;
+fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',temperature:.4,messages:[{role:'system',content:SYS2},{role:'user',content:umsg}]})})
+ .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
+ .then(function(j){var c=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;if(!c)throw new Error('empty');return c})
+ .then(function(c){var m=String(c).match(/```(?:html)?\s*([\s\S]*?)```/i);var code=m?m[1]:c;var s=code.indexOf('<!doctype'),s2=code.indexOf('<html');if(s<0&&s2<0)throw new Error('nocode');if(s<0)s=s2;var e=code.toLowerCase().lastIndexOf('</html>');if(e>0)code=code.slice(s,e+7);else code=code.slice(s);lastApp=code.trim();
+  $('bldPrev').srcdoc=lastApp;$('bldPrev').style.display='';$('bldDl').style.display='';$('bldSteps').style.display='';$('bldModWrap').style.display='';bldSay('تم ✓ الكود شغّال تحت - جرّبه، عدّل عليه، أو نزّله بزرار "حمّل الملف".');toast('تم توليد الكود ✓')})
+ .catch(function(){bldSay('المساعد مشغول دلوقتي (الخدمة المجانية بترفض لمدة بسيطة). جرّب تاني بعد دقيقة، أو ابعتلي وصف التطبيق على واتساب وأنا أعملهولك.');})
+ .then(function(){bldBusy=false});
+});
 </script>
 </body></html>
